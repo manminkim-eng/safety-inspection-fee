@@ -5,7 +5,7 @@ const repo=path.resolve(process.argv[2]),out=path.resolve(process.argv[3]);fs.mk
 const VW=1440,VH=900,DSF=1.25,PORT=8893;
 /* 예제 A = 앱 초기값: 정기안전점검 · 본관동 3,500㎡ 철근콘크리트 업무용 · 2008년 사용승인 · 제경비 110% · 기술료 20% · 만 원 미만 절사
    예제 B = 정밀안전점검 · 같은 구역 5개동(3,000 · 1,500 · 1,500 · 700 · 500㎡) 군집시설물 · 철도운임 편도 25,000원 · 나머지 초기값 */
-const FREEZE=`(()=>{const T=new Date(2026,10,9,10,0,0).getTime();const D=Date;class F extends D{constructor(...a){if(a.length)super(...a);else super(T);}static now(){return T;}}window.Date=F;window.alert=()=>{};window.confirm=()=>true;try{localStorage.clear()}catch(e){}})()`;
+const FREEZE=`(()=>{const T=new Date(2027,0,1,10,0,0).getTime();const D=Date;class F extends D{constructor(...a){if(a.length)super(...a);else super(T);}static now(){return T;}}window.Date=F;window.alert=()=>{};window.confirm=()=>true;try{localStorage.clear()}catch(e){}})()`;
 const HELP=`window.__vis=e=>e&&e.getClientRects().length>0;
 window.__set=(id,v)=>{const e=document.getElementById(id);e.value=String(v);e.dispatchEvent(new Event(e.tagName==='SELECT'?'change':'input',{bubbles:true}));};
 window.__card=(t)=>{const h=[...document.querySelectorAll('.card-title')].find(e=>__vis(e)&&e.textContent.trim()===t);return h?h.closest('.card'):null;};
@@ -21,7 +21,7 @@ window.__find=(sel)=>{
  for(const s of sel.split(',')){const e=[...document.querySelectorAll(s)].find(__vis);if(e)return e;}return null;};
 window.__B=()=>{BLD=[{nm:'본관동',area:3000,st:0,us:0,yr:2008,pv:0},{nm:'별관동',area:1500,st:0,us:0,yr:2008,pv:0},{nm:'교육동',area:1500,st:0,us:0,yr:2008,pv:0},
   {nm:'창고동',area:700,st:0,us:0,yr:2008,pv:0},{nm:'경비동',area:500,st:0,us:0,yr:2008,pv:0}];renderBld();
- document.getElementById('clusterOn').checked=true;__set('task','prec');__set('fare','25,000');__set('projectName','만민캠퍼스 2026년 정밀안전점검');recalc();};`;
+ document.getElementById('clusterOn').checked=true;__set('task','prec');__set('fare','25,000');__set('projectName','만민캠퍼스 2027년 정밀안전점검');recalc();};`;
 const SHOTS=[
  {id:'s01_overview',tab:'input',clip:'viewport',m:[['.tab-bar-inner','작업 탭'],['.sum-bar-wrap','요약 스트립'],['.law-strip','근거 안내'],['.total-banner','실시간 견적금액'],['card:용역 정보','용역 정보'],['card:산출 요율 설정','산출 요율 설정'],['#fab-group','이용방법 · 계산식']]},
  {id:'s02_tabs',tab:'input',clip:'.app-header',union:'.tab-bar',m:[['.tb:nth-of-type(1)','산출 입력'],['.tb:nth-of-type(2)','산출서 미리보기'],['.tb:nth-of-type(3)','법적 근거·기준표'],['.tb-manual','매뉴얼'],['.hdr-right','근거 법령·고시']]},

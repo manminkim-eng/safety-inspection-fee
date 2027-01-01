@@ -3,7 +3,7 @@
 // verify_sif_calc.py 가 고시 원문(.md)에서 읽은 기준표로 같은 입력을 독립 재계산해 대조한다.
 const {chromium}=require(process.env.MM_PW||'playwright');const fs=require('fs');const path=require('path');const {setup,server}=require('./serve');
 const repo=path.resolve(process.argv[2]),out=path.resolve(process.argv[3]),N=+(process.argv[4]||600),PORT=8897;
-const FREEZE=`(()=>{const T=new Date(2026,10,9,10,0,0).getTime();const D=Date;class F extends D{constructor(...a){if(a.length)super(...a);else super(T);}static now(){return T;}}window.Date=F;window.alert=()=>{};window.confirm=()=>true;})()`;
+const FREEZE=`(()=>{const T=new Date(2027,0,1,10,0,0).getTime();const D=Date;class F extends D{constructor(...a){if(a.length)super(...a);else super(T);}static now(){return T;}}window.Date=F;window.alert=()=>{};window.confirm=()=>true;})()`;
 (async()=>{
  const s=await server(repo,PORT);const b=await chromium.launch();
  const ctx=await b.newContext({serviceWorkers:'block'});await setup(ctx);const pg=await ctx.newPage();const errs=[];pg.on('pageerror',e=>errs.push(e.message));
@@ -43,7 +43,7 @@ const FREEZE=`(()=>{const T=new Date(2026,10,9,10,0,0).getTime();const D=Date;cl
    res.push({in:{task,bld:BLD.map(b=>({...b})),R:S.R,helper:S.opt.helperRate,cluster:document.getElementById('clusterOn').checked,oR:S.opt.oR,tR:S.opt.tR,dR:S.opt.dR,mR:S.opt.mR,
      fare:S.opt.fare,perDiem:S.opt.perDiem,lodgeN:S.opt.lodgeN,lodgeRate:S.opt.lodgeRate,days:S.opt.days,carPrice:S.opt.carPrice,carHours:S.opt.carHours,fuel:S.opt.fuel,prt:S.opt.prt,
      cx:S.cx,draw:+raw('optDraw'),ana:raw('optAna'),anaType:raw('anaType'),anaArea:raw('anaArea'),seisMul:raw('seisMul'),
-     etc:[0,1,2].map(i=>({it:raw('oe'+i+'-it'),amt:+(raw('oe'+i+'-amt')||'0').replace(/,/g,'')})),cut:S.cut,vat:S.vatOn,repYear:2026},
+     etc:[0,1,2].map(i=>({it:raw('oe'+i+'-it'),amt:+(raw('oe'+i+'-amt')||'0').replace(/,/g,'')})),cut:S.cut,vat:S.vatOn,repYear:new Date().getFullYear()},
     out:C?{ctype:S.ctype,units:C.rows.map(u=>({area:u.area,adj:u.adj,f:u.f,all:u.all,out:u.out})),pAll:C.pAll,pOut:C.pOut,labor:C.labor,over:C.over,tech:C.tech,days:C.days,cars:C.cars,
      travel:C.travel,stay:C.stay,car:C.car,helper:C.helper,danger:C.danger,mach:C.mach,prt:C.prt,exp:C.exp,basic:C.basic,cAvg:S.cAvg,K:S.K,basicK:S.basicK,
      opt:S.oRows.map(r=>r.amt),optSum:S.optSum,sub:S.sub,vat:S.vatAmt,gross:S.gross,total:S.total}:null});
